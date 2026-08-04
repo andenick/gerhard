@@ -102,7 +102,7 @@ pipeline.**
 ### Technical/tests/ (14 files)
 
 `conftest.py`, `__init__.py`, and 12 test modules: `test_registry.py`,
-`test_anu_artifacts.py`, `test_country_structure.py`, `test_data_quality.py`,
+`test_generated_artifacts.py`, `test_country_structure.py`, `test_data_quality.py`,
 `test_excel_compliance.py`, `test_no_hardcoded_paths.py`, `test_panel_coverage.py`,
 `test_panel_integrity.py`, `test_pipeline_imports.py`, `test_pipeline_runner.py`,
 `test_reference_values.py`, `test_us_enhanced_analysis.py`.
@@ -122,7 +122,7 @@ clone those tests **skip**; only the data-independent tests run.
 
 One research JSON per series: methodology summary, citations, source notes.
 
-### Technical/ANU_VIZ/ (2 files)
+### Technical/explorer/ (2 files)
 
 `app.py` -- a Plotly Dash explorer for the series registry -- and
 `series_catalog.json`. Requires generated panel data; see the file header.
