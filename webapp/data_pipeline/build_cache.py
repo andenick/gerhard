@@ -6,7 +6,6 @@ dataset under site_data/cache/, and emits site_manifest.json which drives the
 Explorer, Catalog, downloads, and freshness badges.
 
 Run:  python webapp/data_pipeline/build_cache.py
-Per WEBSITE_PLAN.md Phase 0.
 """
 from __future__ import annotations
 

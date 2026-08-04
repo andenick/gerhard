@@ -64,5 +64,3 @@ docker compose -f webapp/deploy/docker-compose.yml up -d --build
 `deploy/gerhard-refresh.{service,timer}` to `/etc/systemd/system/`, point paths at
 `/opt/gerhard`, and `systemctl enable --now`. Use `deploy/nginx.gerhard.conf` or
 `deploy/Caddyfile` (auto-HTTPS) for the reverse proxy.
-
-See `Technical/docs/WEBSITE_PLAN.md` for the full design.

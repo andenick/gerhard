@@ -106,7 +106,6 @@ Gerhard/
 │   ├── MSPD/                   # Multi-Source Public Debt
 │   └── NA_Income_Tax/          # North American income tax analysis
 ├── requirements.txt            # Python dependencies
-├── DATABASE_CATALOG.md         # Complete data inventory (70 KB)
 ├── FISCAL_DATA_SOURCES.md      # 13 source catalog
 ├── EXECUTIVE_SUMMARY.md        # Global insights
 └── README.md                   # This file
@@ -152,7 +151,7 @@ See `requirements.txt` for full dependency list.
 
 ## References
 
-- `DATABASE_CATALOG.md` -- Complete 4.35 GB data inventory
+- `data/MANIFEST.md` -- Source datasets, public download links, expected `DATA_ROOT` layout
 - `FISCAL_DATA_SOURCES.md` -- Detailed source documentation
 - `EXECUTIVE_SUMMARY.md` -- Global insights and findings
 - `Technical/docs/COFOG_TAXONOMY.md` -- Government spending classification

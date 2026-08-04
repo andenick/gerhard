@@ -2457,8 +2457,8 @@ python generate_latex_reports.py
 **Primary:**
 - This document (methodology)
 - `PROJECT_INDEX.md` (inventory)
-- `HANDOFF_DOCUMENTATION.md` (technical)
-- `DATA_SOURCES.md` (sources)
+- `Technical/README.md` (technical guide)
+- `data/MANIFEST.md` (sources and expected layout)
 
 **Data Files:**
 - Each Excel file is self-documenting

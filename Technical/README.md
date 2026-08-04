@@ -623,10 +623,9 @@ Action: Run run_pipeline.bat
 
 
 **Documentation:**
-- User Guide: `Output/README.md`
-- Project Inventory: `PROJECT_INDEX.md`
-- Handoff Documentation: `HANDOFF_DOCUMENTATION.md`
-- Data Sources: `Technical/data/DATA_SOURCES.md`
+- Project inventory: `PROJECT_INDEX.md`
+- Data sources and expected layout: `data/MANIFEST.md`
+- Methodology and limitations: `Technical/docs/METHODOLOGY_AND_LIMITATIONS_ANALYSIS.md`
 
 **External Resources:**
 - Python Pandas: https://pandas.pydata.org/docs/
