@@ -35,7 +35,7 @@ CLAUDE.md
 **/*_BRAINSTORM*.md
 **/NEXT_STEPS*.md
 **/*_WISHLIST*.md
-/Technical/PIPELINE_STATE.json
+/Technical/*_STATE.json
 /Technical/*_LEDGER.json
 /Technical/ASSUMPTIONS.md
 /Technical/ARCHIVE_MIGRATION_NOTICE.md

@@ -6,7 +6,7 @@ Plotly Dash application for exploring Gerhard's 28 data series
 across 202 countries, 1972-2024.
 
 Usage:
-    python Technical/ANU_VIZ/app.py
+    python Technical/explorer/app.py
     → Open http://127.0.0.1:8050
 """
 import json

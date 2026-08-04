@@ -395,9 +395,7 @@ All data and analysis code are available in the project repository. For question
 \vspace{1cm}
 
 \noindent\textbf{Report Generated:} October 2025\\
-\textbf{Project:} Gerhard\\
-\textbf{Pattern:} Shaikh Tonak (Gold Standard)\\
-\textbf{Status:} Production-Ready
+\textbf{Project:} Gerhard
 
 \end{document}
 '''
