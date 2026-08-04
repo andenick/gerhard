@@ -2,12 +2,12 @@
   "_metadata": {
     "project": "Gerhard",
     "description": "Global Public Finance Analysis Platform — series registry",
-    "framework": "anu_framework_v8.0",
+    "framework": "gerhard_pipeline_v2.0",
     "created": "2026-05-12",
     "last_updated": "2026-05-12",
     "total_series": 28,
     "series_id_range": "S001-S028",
-    "note": "Each series maps to a LEPAVR P## panel output. Subseries (individual indicator columns) to be populated during detailed ingestion."
+    "note": "Each series maps to a P## (Process-stage) panel output. Subseries (individual indicator columns) to be populated during detailed ingestion."
   },
   "series": {
     "S001": {

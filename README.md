@@ -24,10 +24,9 @@ Comprehensive fiscal analysis platform covering:
 pip install -r requirements.txt
 
 # 2. Point DATA_ROOT at your external source-data folder (where bulk
-#    downloads live), and OUTPUT_ROOT at where outputs should be written.
+#    downloads live).
 #    See data/MANIFEST.md for what to download and the expected layout.
 export DATA_ROOT=/path/to/your/source-data      # e.g. contains WorldBank/WDI_CSV/, IMF/
-export OUTPUT_ROOT=/path/to/your/outputs        # optional; defaults to repo-relative paths
 #    (Windows PowerShell: $env:DATA_ROOT = "D:\path\to\source-data")
 
 # 3. Provide your own API key(s) — see "API keys" below.
@@ -35,9 +34,10 @@ export FRED_API_KEY=your_free_fred_key
 ```
 
 `DATA_ROOT` (default `data`) is where the pipeline READS bulk source data
-(World Bank WDI CSV, IMF WEO, etc.). `OUTPUT_ROOT` (default `outputs`) is where
-the project may write its own outputs. Copy `.env.example` to `.env` and fill it
-in, or export the variables in your shell.
+(World Bank WDI CSV, IMF WEO, etc.). Outputs are always written to
+repo-relative paths (`Output/`, `Countries/`, `Technical/data/processed/`);
+there is no environment variable for the output location. Copy `.env.example`
+to `.env` and fill it in, or export the variables in your shell.
 
 ### API keys — bring your own
 
@@ -47,6 +47,7 @@ is hardcoded.
 | Service | Used by | Get a free key | Env var |
 |---------|---------|----------------|---------|
 | FRED (St. Louis Fed) | yield-curve & monetary pipeline (L110/L111), webapp FRED adapter | <https://fred.stlouisfed.org/docs/api/api_key.html> | `FRED_API_KEY` |
+| BLS (Bureau of Labor Statistics) | BLS series pull (see `data/MANIFEST.md`) | <https://www.bls.gov/developers/> | `BLS_API_KEY` |
 | News API (optional) | experimental fiscal-news collector | <https://newsapi.org/register> | `NEWS_API_KEY` |
 | NYT (optional) | experimental fiscal-news collector | <https://developer.nytimes.com/get-started> | `NYT_API_KEY` |
 | The Guardian (optional) | experimental fiscal-news collector | <https://open-platform.theguardian.com/access/> | `GUARDIAN_API_KEY` |
@@ -77,7 +78,7 @@ python -m pytest Technical/tests/ -v
 > **Note:** This is a **code-only** release. The data directories below (`Output/`,
 > `Countries/`, `Inputs/`, and `data/raw`–`data/processed`) and the generated
 > `MASTER_INDEX.md` are **not** included in this repository — they are produced by
-> running the pipeline against your own `DATA_ROOT`/`OUTPUT_ROOT` (see `data/MANIFEST.md`).
+> running the pipeline against your own `DATA_ROOT` (see `data/MANIFEST.md`).
 > The tree below documents the full pipeline layout for reference.
 
 ```
@@ -161,7 +162,9 @@ but new work should use the default DAG mode.
 Python 3.8+ with pandas, numpy, matplotlib, seaborn, openpyxl, requests, scipy, beautifulsoup4.
 LaTeX (MiKTeX or TeX Live) for PDF report compilation.
 
-See `requirements.txt` for full dependency list.
+See `requirements.txt` for the full dependency list. The untested prototypes in
+`Technical/src/experimental/` need extra packages, declared separately in
+`requirements-experimental.txt`.
 
 ## References
 

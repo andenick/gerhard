@@ -43,7 +43,7 @@ linear workflow (`download_tax_data.py`, `fetch_us_tax_data.py`,
 1. **Modularity:** Each script has a single, well-defined responsibility
 2. **Reproducibility:** Complete pipeline can be re-run at any time
 3. **Extensibility:** Easy to add new data sources or analyses
-4. **Standards Compliance:** Follows Nick's data standards (one sheet per Excel file, machine-readable columns)
+4. **Standards Compliance:** One sheet per Excel file; machine-readable column names
 5. **Professional Quality:** Publication-ready outputs
 
 ---
@@ -59,11 +59,8 @@ linear workflow (`download_tax_data.py`, `fetch_us_tax_data.py`,
 ### Installation
 
 ```bash
-# Navigate to project directory
-cd "."
-
-# Install required packages
-pip install pandas numpy matplotlib seaborn requests openpyxl beautifulsoup4
+# From the repository root
+pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas, numpy, matplotlib, seaborn, requests; print('All packages installed successfully')"
@@ -619,10 +616,10 @@ Action: Run run_pipeline.bat
 
 ## Development Environment
 
-**Operating System:** Windows (MINGW64_NT)
-**Python Version:** 3.8+
-**IDE:** Any (VS Code recommended)
-**Version Control:** Git
+**Operating systems:** Linux, macOS and Windows are all supported; paths are
+resolved with `pathlib` and no shell-specific tooling is required.
+**Python:** 3.8 or newer
+**Version control:** Git
 
 ### Recommended VS Code Extensions
 
@@ -633,9 +630,7 @@ Action: Run run_pipeline.bat
 
 ---
 
-## Support & Contact
-
-
+## Further Reading
 
 **Documentation:**
 - Project inventory: `PROJECT_INDEX.md`
@@ -650,5 +645,3 @@ Action: Run run_pipeline.bat
 ---
 
 *Technical guide last updated: October 6, 2025*
-*System Status: Production-Ready*
-*Completion: 95%+*

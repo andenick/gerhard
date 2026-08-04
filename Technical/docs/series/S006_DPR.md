@@ -23,7 +23,7 @@
 
 This panel is constructed by combining upstream panels: S005, S003, S004.
 
-## LEPAVR Pipeline
+## Pipeline Stages
 
 | Phase | Script | Path |
 |-------|--------|------|

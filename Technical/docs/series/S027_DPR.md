@@ -23,7 +23,7 @@
 
 This panel is constructed directly from API data.
 
-## LEPAVR Pipeline
+## Pipeline Stages
 
 | Phase | Script | Path |
 |-------|--------|------|

@@ -2,6 +2,10 @@
 Pipeline Registry
 Discovers numbered pipeline scripts, builds dependency DAG, plans execution.
 Project: Gerhard
+
+Pipeline scripts are named <STAGE><NUMBER>_<description>.py, where STAGE is one
+of the six stage letters: L(oad), E(xplore), P(rocess), A(nalyze), V(isualize),
+R(eport) -- hence the [LEPAVR] character class in SCRIPT_PATTERN below.
 """
 import ast
 import re

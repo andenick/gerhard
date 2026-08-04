@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Gerhard Anu Visualize — Interactive Fiscal Data Explorer
-========================================================
+Gerhard — Interactive Fiscal Data Explorer
+==========================================
 Plotly Dash application for exploring Gerhard's 28 data series
 across 202 countries, 1972-2024.
 
@@ -116,7 +116,7 @@ app = Dash(
 app.layout = html.Div([
     html.H1("Gerhard — Global Public Finance Explorer",
             style={"textAlign": "center", "fontFamily": "Georgia, serif", "marginBottom": "5px"}),
-    html.P("28 series | 202 countries | 1972-2024 | Anu Framework v8.0",
+    html.P("28 series | 202 countries | 1972-2024",
            style={"textAlign": "center", "color": "#666", "marginTop": "0"}),
 
     html.Hr(),
@@ -337,7 +337,7 @@ def render_methodology(sid, entry):
             ))
 
     lepavr = entry.get("lepavr", {})
-    sections.append(html.H4("LEPAVR Pipeline"))
+    sections.append(html.H4("Pipeline Stages"))
     sections.append(html.P(f"Loader: {lepavr.get('loader', 'N/A')} | Processor: {lepavr.get('processor', 'N/A')}"))
 
     return html.Div(sections)

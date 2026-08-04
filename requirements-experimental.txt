@@ -1,0 +1,24 @@
+# Gerhard - optional dependencies for Technical/src/experimental/
+#
+# These are NOT needed for the main pipeline, the test suite or the webapp.
+# They are imported only by the untested prototypes under
+# Technical/src/experimental/, and are listed separately so that
+# `pip install -r requirements.txt` stays small and always installable.
+#
+# Install with:  pip install -r requirements-experimental.txt
+
+# advanced_visualizations.py -- geographic maps and specialized charts
+geopandas>=0.14.0
+folium>=0.15.0
+branca>=0.7.0
+networkx>=3.1
+squarify>=0.4.3
+wordcloud>=1.9.0
+
+# multilingual_mobile.py -- internationalization / localization
+babel>=2.13.0
+iso639>=0.1.4
+iso3166>=2.1.1
+
+# Econometric modelling (referenced by several prototypes)
+statsmodels>=0.14.0

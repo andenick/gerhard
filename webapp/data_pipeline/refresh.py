@@ -49,7 +49,7 @@ def _atomic_write_parquet(df: pd.DataFrame, path) -> None:
 def refresh_series(sid: str, adapter_name: str, log: dict) -> tuple[bool, str]:
     """Fetch raw source data and snapshot it to raw_feeds/ (NOT the display cache).
 
-    The display cache holds curated LEPAVR panels; overwriting them with a raw API
+    The display cache holds curated pipeline panels; overwriting them with a raw API
     dump would change the schema the charts depend on. Refresh therefore keeps a
     validated raw snapshot + freshness stamp. Turning raw feeds into display panels
     is a deliberate pipeline/rebuild step. A failed fetch keeps the last-good

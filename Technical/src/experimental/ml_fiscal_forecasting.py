@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 """
+NOT CANONICAL -- this is the retained prototype.
+
+An identical, maintained copy of this module lives at
+``Technical/src/ml_fiscal_forecasting.py``. That copy is the canonical one: it was fixed,
+tested and promoted out of ``experimental/`` (see the promotion table in
+``Technical/src/experimental/README.md``). This file is kept only so the
+prototype history stays readable. Import from ``Technical/src/`` instead.
+"""
+"""
 Machine Learning Fiscal Forecasting Pipeline
 Advanced predictive models for fiscal data analysis and anomaly detection
 """

@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 """
+NOT CANONICAL -- this is the retained prototype.
+
+An identical, maintained copy of this module lives at
+``Technical/src/interactive_dashboard.py``. That copy is the canonical one: it was fixed,
+tested and promoted out of ``experimental/`` (see the promotion table in
+``Technical/src/experimental/README.md``). This file is kept only so the
+prototype history stays readable. Import from ``Technical/src/`` instead.
+"""
+"""
 Interactive Real-Time Fiscal Dashboard
 Advanced visualization platform with Plotly/Dash for global fiscal analysis
 """

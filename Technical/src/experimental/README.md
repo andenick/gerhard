@@ -3,6 +3,13 @@
 These scripts are untested prototypes from "Phase 5" development (October 2025).
 They have not been validated against real data and require additional dependencies.
 
+Those extra dependencies are declared in `requirements-experimental.txt` at the
+repository root and are **not** installed by `requirements.txt`:
+
+```bash
+pip install -r requirements-experimental.txt
+```
+
 ## Promoted to Production (2026-03-31)
 
 The following scripts were fixed, tested, and promoted to `Technical/src/`:

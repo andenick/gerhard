@@ -23,7 +23,7 @@
 
 This panel is constructed via transformation: Cleaned S001 with gap handling and outlier removal.
 
-## LEPAVR Pipeline
+## Pipeline Stages
 
 | Phase | Script | Path |
 |-------|--------|------|

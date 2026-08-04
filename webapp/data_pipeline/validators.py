@@ -1,6 +1,6 @@
 """Refresh validators — guard against bad/short/empty fetches.
 
-Honors the Anu no-synthetic / no-freeze rule: a fetch that fails validation must
+Honors the no-synthetic / no-freeze rule: a fetch that fails validation must
 NOT overwrite good data. Returns (ok, reason).
 """
 from __future__ import annotations

@@ -23,7 +23,7 @@
 
 This panel is constructed via transformation: S002 merged with World Bank WDI GDP; tax_revenue_usd = tax_pct_gdp × GDP.
 
-## LEPAVR Pipeline
+## Pipeline Stages
 
 | Phase | Script | Path |
 |-------|--------|------|

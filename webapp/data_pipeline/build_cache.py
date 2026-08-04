@@ -122,7 +122,7 @@ def build() -> dict:
                       "framework": reg.get("_metadata", {}).get("framework"),
                       "series": {}, "us_history": {}, "treasury": {}, "pending": []}
 
-    print("== Anu series ==")
+    print("== Registry series ==")
     for sid, e in reg["series"].items():
         path = resolve_series_file(e.get("output_file", ""))
         if path is None:

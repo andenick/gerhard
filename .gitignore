@@ -6,11 +6,10 @@
 /Countries/
 /Technical/data/
 /Technical/absorbed/
-/Technical/ANU_REPLICATOR/
+/Technical/*_REPLICATOR/
 /Technical/archive/
 /Technical/Catalogs/
 /Analysis_Modules/MSPD/
-/Robin/
 /_archive/
 site_data/
 **/site_data/
@@ -37,13 +36,12 @@ CLAUDE.md
 **/NEXT_STEPS*.md
 **/*_WISHLIST*.md
 /Technical/PIPELINE_STATE.json
-/Technical/ANU_LEDGER.json
+/Technical/*_LEDGER.json
 /Technical/ASSUMPTIONS.md
 /Technical/ARCHIVE_MIGRATION_NOTICE.md
-/Technical/docs/WEBSITE_PLAN.md
 /Technical/docs/KB_STATUS.md
-# Internal preservation/deliverable tooling (depends on private backup store)
-/Technical/src/backup_to_robin.py
+# Local-only preservation/deliverable tooling (depends on a private store)
+/Technical/src/backup_to_*.py
 /Technical/src/create_final_deliverables.py
 /Technical/src/experimental/FISCAL_REGIME_NEWS_COLLECTOR_README.md
 

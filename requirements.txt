@@ -13,10 +13,15 @@ python-dotenv>=1.0.0   # optional: load API keys from a local .env
 
 # Extended dependencies (for additional analysis modules)
 scikit-learn>=1.3.0    # ML fiscal forecasting
-# statsmodels>=0.14.0    # Econometric modeling
 plotly>=5.17.0         # Interactive visualizations
 dash>=2.14.0           # Interactive dashboard
 dash-bootstrap-components>=1.5.0  # Dashboard Bootstrap theme
 # xgboost>=2.0.0         # ML forecasting (optional)
 flask>=3.0.0           # REST API
 flask-cors>=4.0.0      # API CORS support
+
+# The untested prototypes in Technical/src/experimental/ import a further
+# nine packages (geopandas, folium, branca, networkx, squarify, wordcloud,
+# babel, iso639, iso3166) plus statsmodels. They are deliberately NOT
+# required here -- install them with:
+#     pip install -r requirements-experimental.txt
