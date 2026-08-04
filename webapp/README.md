@@ -42,6 +42,10 @@ set PYTHONPATH=webapp && python -m uvicorn app.main:app --app-dir webapp --port 
 cd webapp && python -m pytest -q
 ```
 
+Page-render and validator tests run against a bare clone. Tests that assert on
+real rows need the cache (`data_pipeline/build_cache.py`, which needs generated
+panel data); without it they skip rather than fail.
+
 ## Live data refresh
 
 ```bash

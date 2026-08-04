@@ -34,7 +34,15 @@ logging.basicConfig(
 )
 logger = logging.getLogger("pipeline")
 
-# Legacy pipeline steps (backward compat)
+# Legacy pipeline steps (backward compat).
+#
+# Six of these seven scripts were superseded by the numbered L/E/P/A/V/R
+# pipeline and moved to src/_archived/pre_framework/ (see the MANIFEST.md there
+# for the old-script -> pipeline-script mapping). They are kept runnable for
+# backward compatibility only; new work should use the default DAG mode.
+# resolve_legacy_script() looks in src/ first, then in the archive.
+ARCHIVED_DIR = SRC_DIR / "_archived" / "pre_framework"
+
 LEGACY_STEPS = [
     {"name": "download", "script": "download_tax_data.py", "description": "Download international tax data", "skippable": True, "timeout": 300},
     {"name": "fetch_us", "script": "fetch_us_tax_data.py", "description": "Fetch US tax distribution data", "skippable": True, "timeout": 120},
@@ -55,12 +63,25 @@ STAGE_NAMES = {
 }
 
 
+def resolve_legacy_script(name):
+    """Locate a legacy script in src/, falling back to the pre-framework archive."""
+    for candidate in (SRC_DIR / name, ARCHIVED_DIR / name):
+        if candidate.exists():
+            return candidate
+    return None
+
+
 def run_legacy_step(step, dry_run=False):
     """Run a single legacy pipeline step."""
-    script_path = SRC_DIR / step["script"]
-    if not script_path.exists():
-        logger.error(f"Script not found: {script_path}")
+    script_path = resolve_legacy_script(step["script"])
+    if script_path is None:
+        logger.error(f"Script not found: {step['script']} (searched {SRC_DIR} and {ARCHIVED_DIR})")
         return False
+    if script_path.parent == ARCHIVED_DIR:
+        logger.warning(
+            f"  {step['script']} is archived (superseded by the numbered pipeline); "
+            "running it for backward compatibility"
+        )
 
     logger.info(f"{'[DRY RUN] ' if dry_run else ''}Step: {step['name']} -- {step['description']}")
     if dry_run:

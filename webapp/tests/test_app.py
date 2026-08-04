@@ -1,7 +1,11 @@
 """Integration tests for the Gerhard website.
 
 Run:  cd webapp && python -m pytest -q
-Assumes build_cache.py has been run (cache + manifest present).
+
+Tests that need real rows require the site cache, which is built by
+``python webapp/data_pipeline/build_cache.py`` from generated panel data.
+Gerhard ships code only, so on a fresh clone that cache does not exist and those
+tests SKIP rather than fail. Page-render and validator tests always run.
 """
 import io
 
@@ -14,6 +18,16 @@ from app.services import data_service as D
 from data_pipeline import validators
 
 client = TestClient(app)
+
+CACHE_READY = bool(D.manifest().get("series"))
+requires_cache = pytest.mark.skipif(
+    not CACHE_READY,
+    reason=(
+        "site cache not built — run `python webapp/data_pipeline/build_cache.py` "
+        "after generating panel data against your own DATA_ROOT "
+        "(see data/MANIFEST.md)"
+    ),
+)
 
 PAGES = ["/", "/history", "/history/founding", "/history/new-deal-wwii", "/history/modern",
          "/modern", "/modern/revenue", "/modern/spending", "/modern/deficits-debt",
@@ -34,12 +48,14 @@ def test_pages_render(url):
     assert len(r.content) > 200
 
 
+@requires_cache
 def test_healthz():
     r = client.get("/healthz")
     assert r.status_code == 200
     assert r.json()["series_cached"] >= 25
 
 
+@requires_cache
 @pytest.mark.parametrize("key", CHARTS)
 def test_charts_have_data(key):
     r = client.get(f"/api/chart/{key}")
@@ -47,18 +63,21 @@ def test_charts_have_data(key):
     assert r.json().get("figure", {}).get("data"), f"{key} produced no traces"
 
 
+@requires_cache
 def test_explorer_options():
     r = client.get("/api/explorer/options")
     assert r.status_code == 200
     assert len(r.json()) >= 25
 
 
+@requires_cache
 def test_generic_chart_multicountry():
     r = client.get("/api/chart/generic?series=S006&variable=debt_pct_gdp&countries=US,GB,DE")
     assert r.status_code == 200
     assert r.json()["figure"]["data"]
 
 
+@requires_cache
 @pytest.mark.parametrize("fmt", ["csv", "xlsx", "json", "parquet"])
 def test_downloads(fmt):
     r = client.get(f"/api/download/us_top_income_shares.{fmt}")
@@ -66,6 +85,7 @@ def test_downloads(fmt):
     assert len(r.content) > 100
 
 
+@requires_cache
 def test_download_slice_matches_cache():
     df_cache = D.load_dataset("us_top_income_shares")
     r = client.get("/api/download/us_top_income_shares.csv")

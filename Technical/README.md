@@ -9,19 +9,34 @@ This project implements a complete data science pipeline for analyzing tax burde
 
 ### System Components
 
+The current pipeline (`Technical/src/pipeline/`) is DAG-driven; scripts carry a
+stage letter — `L`oad, `E`xplore, `P`rocess, `A`nalyze, `V`isualize, `R`eport
+(the "L/E/P/A/V/R" convention) — and a number.
+
 ```
-Data Sources (APIs/Web)
+Data Sources (APIs / bulk downloads under DATA_ROOT)
     ↓
-Data Acquisition Layer (download_tax_data.py, fetch_us_tax_data.py)
+L_load/      Acquisition and check-out       (e.g. L00_download_worldbank_tax.py)
     ↓
-Data Processing Layer (process_tax_data.py)
+P_process/   Standardization and panel build (e.g. P00_standardize_tax_data.py)
     ↓
-Analysis Engine (analyze_tax_burden.py)
+E_explore/   Exploratory summaries
     ↓
-Visualization Engine (visualize_tax_burden.py)
+A_analyze/   Analysis engine                 (e.g. A00_analyze_tax_burden.py)
+    ↓
+V_visualize/ Chart generation                (e.g. V00_visualize_tax_burden.py)
+    ↓
+R_report/    Report generation               (e.g. R00_generate_latex_reports.py)
     ↓
 Output Deliverables (Excel + PNG)
 ```
+
+`Technical/src/run_pipeline.py` discovers and orders these. The pre-pipeline
+linear workflow (`download_tax_data.py`, `fetch_us_tax_data.py`,
+`process_tax_data.py`, `analyze_tax_burden.py`, `visualize_tax_burden.py`,
+`generate_latex_reports.py`) is **archived** under
+`Technical/src/_archived/pre_framework/` and is reachable only via
+`run_pipeline.py --legacy`.
 
 ### Design Principles
 

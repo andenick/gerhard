@@ -7,7 +7,12 @@ class TestUSEnhancedAnalysis:
     """Verify US enhanced analysis outputs exist and are valid."""
 
     def test_enhanced_analysis_dir_exists(self, project_root):
-        """Enhanced Analysis directory should exist."""
+        """Enhanced Analysis directory should exist once the pipeline has run."""
+        if not (project_root / "Countries").exists():
+            pytest.skip(
+                "Countries/ not present in this code-only release; run the "
+                "pipeline against your own DATA_ROOT (see data/MANIFEST.md)"
+            )
         enhanced = project_root / "Countries" / "US" / "Output" / "Enhanced_Analysis"
         assert enhanced.exists(), "Countries/US/Output/Enhanced_Analysis/ missing"
 

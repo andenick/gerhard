@@ -2,13 +2,31 @@
 Data Completeness Checker
 Reports which data sources have real data vs. need manual download.
 Project: Gerhard
+
+Honours the DATA_ROOT environment variable: when it is set, source data is
+looked for there (the same folder the L-stage loader scripts read), not in the
+repo-relative Technical/data/raw. See data/MANIFEST.md for the expected layout.
 """
 
 import os
+import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-RAW_DIR = PROJECT_ROOT / "Technical" / "data" / "raw"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from utils.config import data_root, data_root_is_from_env
+except Exception:  # utils not importable (e.g. missing PyYAML) — degrade honestly
+    def data_root() -> Path:
+        env = os.environ.get("DATA_ROOT")
+        return Path(env).expanduser() if env else PROJECT_ROOT / "Technical" / "data" / "raw"
+
+    def data_root_is_from_env() -> bool:
+        return bool(os.environ.get("DATA_ROOT"))
+
+RAW_DIR = data_root()
+RAW_DIR_FROM_ENV = data_root_is_from_env()
 OUTPUT_DIR = PROJECT_ROOT / "Output" / "Data"
 COUNTRIES_DIR = PROJECT_ROOT / "Countries"
 
@@ -43,42 +61,63 @@ def count_files(path: Path, pattern: str = "*") -> int:
     return sum(1 for f in path.rglob(pattern) if f.is_file())
 
 
+def resolve_source_dir(source_key, aliases=()):
+    """Find a source folder under DATA_ROOT, trying the documented aliases."""
+    for name in (source_key, *aliases):
+        candidate = RAW_DIR / name
+        if candidate.exists():
+            return candidate
+    return None
+
+
 def check_raw_data():
     """Check raw data source completeness."""
     print("=" * 70)
     print("RAW DATA SOURCES")
     print("=" * 70)
+    origin = "DATA_ROOT" if RAW_DIR_FROM_ENV else "default (config.yaml raw_data)"
+    print(f"  Source root: {RAW_DIR}  [from {origin}]")
+    if not RAW_DIR.exists():
+        print("  [x] Source root does not exist.")
+        print("      Set DATA_ROOT to your source-data folder — see data/MANIFEST.md.")
+    print()
 
     sources = {
         "worldbank": {
             "name": "World Bank",
             "description": "Tax revenue as % of GDP for 200+ countries",
             "min_size": 100_000,  # 100 KB minimum for real data
+            "aliases": ["WorldBank"],
         },
         "imf": {
             "name": "IMF GFS",
             "description": "Government Finance Statistics",
             "min_size": 100_000,
+            "aliases": ["IMF"],
         },
         "oecd": {
             "name": "OECD Revenue",
             "description": "Detailed revenue statistics by tax type",
             "min_size": 100_000,
+            "aliases": ["OECD"],
         },
         "eurostat": {
             "name": "Eurostat",
             "description": "EU government finance statistics (COFOG)",
             "min_size": 1_000_000,  # 1 MB minimum
+            "aliases": ["Eurostat"],
         },
         "wid": {
             "name": "WID.world",
             "description": "World Inequality Database (distributional)",
             "min_size": 1_000_000,
+            "aliases": ["WID", "wid_world"],
         },
         "us_dina": {
             "name": "US DINA",
             "description": "Saez-Zucman Distributional National Accounts",
             "min_size": 100_000,
+            "aliases": ["US_DINA", "usdina"],
         },
     }
 
@@ -93,8 +132,8 @@ def check_raw_data():
     placeholder_count = 0
 
     for source_key, info in sources.items():
-        source_dir = RAW_DIR / source_key
-        if source_dir.exists():
+        source_dir = resolve_source_dir(source_key, info.get("aliases", ()))
+        if source_dir is not None:
             size = get_dir_size(source_dir)
             n_files = count_files(source_dir)
             is_real = size >= info["min_size"]
@@ -222,6 +261,7 @@ def main():
     print()
     print("GERHARD DATA COMPLETENESS REPORT")
     print(f"Project root: {PROJECT_ROOT}")
+    print(f"Source data root (DATA_ROOT): {RAW_DIR}")
     print()
 
     real, placeholder = check_raw_data()

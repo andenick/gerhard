@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
 """
-Anu Framework artifact validation tests for Gerhard.
-Tests D3-D12 artifact existence, format compliance, and data integrity.
+Data-construction artifact validation tests for Gerhard.
+
+Checks artifact existence, format compliance and data integrity for the
+series registry, its provenance records, and the generated tabular outputs.
+
+Gerhard is published as a code-only release: the generated artifact trees
+(chopped CSVs, workbooks, absorbed panels, replication state) are NOT part of
+the repository. Every test that depends on one of those trees is guarded by
+``skipif`` below, so a fresh clone gets skips, not failures. Generate the
+artifacts by running the pipeline against your own DATA_ROOT
+(see ``data/MANIFEST.md``) and the same tests will run for real.
 """
 import json
 import csv
@@ -17,6 +26,27 @@ EXTENBOOK_DIR = TECHNICAL / "ANU_REPLICATOR" / "data" / "final-data" / "extenboo
 RESEARCH_DIR = TECHNICAL / "research"
 DPR_DIR = TECHNICAL / "docs" / "series"
 ABSORBED_DIR = TECHNICAL / "absorbed"
+REPLICATOR_DIR = TECHNICAL / "ANU_REPLICATOR"
+PIPELINE_STATE = TECHNICAL / "PIPELINE_STATE.json"
+LEDGER = TECHNICAL / "ANU_LEDGER.json"
+
+_HINT = (
+    "not present in this code-only release; run the pipeline against your own "
+    "DATA_ROOT to generate it (see data/MANIFEST.md)"
+)
+
+
+def _missing(path, label):
+    """Return a skipif marker that fires when a generated artifact is absent."""
+    return pytest.mark.skipif(not path.exists(), reason=f"{label} {_HINT}")
+
+
+requires_chopped = _missing(CHOPPED_DIR, "generated chopped CSVs")
+requires_extenbooks = _missing(EXTENBOOK_DIR, "generated workbooks")
+requires_absorbed = _missing(ABSORBED_DIR, "generated absorbed panels")
+requires_replicator = _missing(REPLICATOR_DIR, "generated replication tree")
+requires_pipeline_state = _missing(PIPELINE_STATE, "generated pipeline state file")
+requires_ledger = _missing(LEDGER, "generated build ledger")
 
 
 @pytest.fixture(scope="module")
@@ -118,6 +148,7 @@ class TestDecompositions:
             assert "mermaid" in content.lower(), f"{sid} decomposition missing Mermaid diagram"
 
 
+@requires_chopped
 class TestChoppedCSVs:
     def test_chopped_dir_exists(self):
         assert CHOPPED_DIR.exists()
@@ -149,6 +180,7 @@ class TestChoppedCSVs:
             assert path.stat().st_size > 100, f"{sid} chopped CSV suspiciously small"
 
 
+@requires_extenbooks
 class TestExtenbooks:
     def test_extenbook_dir_exists(self):
         assert EXTENBOOK_DIR.exists()
@@ -173,6 +205,7 @@ class TestExtenbooks:
             assert expected_sheets.issubset(sheets), f"{sid} missing sheets: {expected_sheets - sheets}"
 
 
+@requires_absorbed
 class TestAbsorption:
     def test_absorbed_dir_exists(self):
         assert ABSORBED_DIR.exists()
@@ -190,6 +223,7 @@ class TestAbsorption:
         assert (ABSORBED_DIR / "gerhard_absorbed_REPORT.md").exists()
 
 
+@requires_replicator
 class TestReplicator:
     def test_replicate_py_exists(self):
         assert (TECHNICAL / "ANU_REPLICATOR" / "replicate.py").exists()
@@ -206,14 +240,17 @@ class TestReplicator:
 
 
 class TestPipelineState:
+    @requires_pipeline_state
     def test_pipeline_state_exists(self):
-        assert (TECHNICAL / "PIPELINE_STATE.json").exists()
+        assert PIPELINE_STATE.exists()
 
+    @requires_ledger
     def test_ledger_exists(self):
-        assert (TECHNICAL / "ANU_LEDGER.json").exists()
+        assert LEDGER.exists()
 
+    @requires_ledger
     def test_ledger_coverage(self):
-        with open(TECHNICAL / "ANU_LEDGER.json", encoding="utf-8") as f:
+        with open(LEDGER, encoding="utf-8") as f:
             ledger = json.load(f)
         assert ledger.get("artifact_coverage"), "Ledger missing artifact_coverage"
         assert ledger["artifact_coverage"]["series_registry"]["exists"]

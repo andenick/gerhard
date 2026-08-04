@@ -10,10 +10,18 @@ class TestPipelineImports:
 
     @pytest.fixture(autouse=True)
     def add_src_to_path(self, src_dir):
-        """Add src directory to Python path."""
-        sys.path.insert(0, str(src_dir))
+        """Add src/ and the pre-framework archive to the Python path.
+
+        Six of the scripts exercised below were superseded by the numbered
+        L/E/P/A/V/R pipeline and now live in src/_archived/pre_framework/.
+        """
+        archived = src_dir / "_archived" / "pre_framework"
+        added = [str(src_dir), str(archived)]
+        for entry in added:
+            sys.path.insert(0, entry)
         yield
-        sys.path.remove(str(src_dir))
+        for entry in added:
+            sys.path.remove(entry)
 
     @pytest.mark.parametrize("script", [
         "process_tax_data",

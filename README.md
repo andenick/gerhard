@@ -125,14 +125,28 @@ Gerhard/
 
 ## Pipeline
 
-```
-download_tax_data.py -> fetch_us_tax_data.py -> process_tax_data.py
-    -> analyze_tax_burden.py -> visualize_tax_burden.py -> generate_latex_reports.py
+The current pipeline lives in `Technical/src/pipeline/` and is DAG-driven. Scripts
+are named by **stage letter** — `L`oad, `E`xplore, `P`rocess, `A`nalyze,
+`V`isualize, `R`eport (the "L/E/P/A/V/R" convention used throughout this
+repository) — plus a number, e.g. `L00_download_worldbank_tax.py`,
+`P00_standardize_tax_data.py`, `A00_analyze_tax_burden.py`.
+
+```bash
+python Technical/src/check_data.py            # what source data do I have?
+python Technical/src/run_pipeline.py --dry-run # print the full plan (109 scripts)
+python Technical/src/run_pipeline.py --stage L # run one stage
+python Technical/src/run_pipeline.py           # run everything
 ```
 
 Country pipeline: `build_country_infrastructure.py -> collect_country_data.py -> analyze_countries.py -> generate_country_reports.py`
 
-Use `run_pipeline.py` to orchestrate. Use `check_data.py` to verify data availability.
+**Legacy mode.** `run_pipeline.py --legacy` runs the older linear workflow
+(`download_tax_data.py -> fetch_us_tax_data.py -> process_tax_data.py ->
+analyze_tax_burden.py -> visualize_tax_burden.py -> generate_latex_reports.py`).
+Six of those seven scripts were superseded and now live in
+`Technical/src/_archived/pre_framework/` — see the `MANIFEST.md` there for the
+old-script → pipeline-script mapping. Legacy mode still resolves and runs them,
+but new work should use the default DAG mode.
 
 ## Status
 
