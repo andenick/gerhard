@@ -174,6 +174,14 @@ See `requirements.txt` for the full dependency list. The untested prototypes in
 - `Technical/docs/COFOG_TAXONOMY.md` -- Government spending classification
 - `Technical/docs/FISCAL_COMPARABILITY_GUIDE.md` -- Cross-country methodology
 
+## License and citation
+
+Dual-licensed: **MIT** for code, **CC BY 4.0** for data outputs and
+documentation. See `LICENSE` for the full text and `LICENSES.md` for what falls
+under which. Upstream data sources retain their own terms.
+
+If you use this work, cite it using `CITATION.cff`.
+
 ---
 
 *Reproducible data pipeline with provenance tracking.*

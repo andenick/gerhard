@@ -9,19 +9,23 @@ local working copy.
 > produced by running the pipeline against your own `DATA_ROOT` — see
 > `data/MANIFEST.md`.
 
-**Tracked files: 430.**
+**Tracked files: 433.**
 
 ---
 
-## Root files (9)
+## Root files (12)
 
 | File | Purpose |
 |------|---------|
 | `README.md` | Project overview, setup, API keys, quick start |
+| `LICENSE` | MIT (code) + CC BY 4.0 (data and documentation) |
+| `LICENSES.md` | Which licence covers which part of the repository |
+| `CITATION.cff` | Machine-readable citation metadata |
 | `PROJECT_INDEX.md` | This file -- inventory of the published tree |
 | `FISCAL_DATA_SOURCES.md` | Data source catalog |
 | `EXECUTIVE_SUMMARY.md` | Global insights and key findings |
 | `requirements.txt` | Python dependencies |
+| `requirements-experimental.txt` | Optional dependencies for `Technical/src/experimental/` |
 | `.env.example` | Environment variable template |
 | `.gitignore`, `.gitleaks.toml` | Publication hygiene configuration |
 
