@@ -1,5 +1,5 @@
 # Gerhard website — runtime dependencies
-fastapi>=0.110
+fastapi==0.141.1                    # PINNED: an unpinned fresh install pulls starlette 1.4.x, which removed name-first TemplateResponse -> every page 500s
 uvicorn[standard]>=0.29
 gunicorn>=21.2
 jinja2>=3.1
@@ -14,3 +14,4 @@ requests>=2.31
 APScheduler>=3.10
 httpx>=0.27
 pytest>=8.0
+starlette==0.52.1                   # PINNED with fastapi above: the version the running site serves; 1.4.x breaks TemplateResponse(name, context)
