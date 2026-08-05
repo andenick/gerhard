@@ -6,7 +6,7 @@ authors:
   - family-names: Anderson
     given-names: Nicholas
     email: nickawebbox@gmail.com
-    affiliation: "The New School for Social Research"
+    website: "https://www.nickanderson.us/"
 repository-code: "https://github.com/andenick/gerhard"
 abstract: >-
   A comprehensive fiscal-analysis platform covering tax-revenue analysis,
