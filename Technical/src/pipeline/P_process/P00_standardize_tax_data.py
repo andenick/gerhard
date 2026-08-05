@@ -79,7 +79,7 @@ class TaxDataProcessor:
             # Sort
             df_clean = df_clean.sort_values(['country_code', 'year'])
 
-            # Save to Output (Nick's standard: one sheet per file)
+            # Save to Output (the project standard: one sheet per file)
             output_file = OUTPUT_DIR / "world_bank_tax_revenue.xlsx"
             df_clean.to_excel(output_file, index=False, sheet_name='Data')
             logger.info(f"Processed World Bank data saved to {output_file}")
