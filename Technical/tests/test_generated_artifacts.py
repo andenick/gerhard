@@ -28,7 +28,20 @@ DPR_DIR = TECHNICAL / "docs" / "series"
 ABSORBED_DIR = TECHNICAL / "absorbed"
 REPLICATOR_DIR = TECHNICAL / "ANU_REPLICATOR"
 PIPELINE_STATE = TECHNICAL / "PIPELINE_STATE.json"
-LEDGER = TECHNICAL / "ANU_LEDGER.json"
+
+
+def _generated_ledger():
+    """Locate the generated build ledger (Technical/*_LEDGER.json), if any.
+
+    The ledger is written by the build tooling and is not part of this code-only
+    release, so it is resolved by glob rather than by a hard-coded filename.
+    """
+    for candidate in sorted(TECHNICAL.glob("*_LEDGER.json")):
+        return candidate
+    return None
+
+
+LEDGER = _generated_ledger()
 
 _HINT = (
     "not present in this code-only release; run the pipeline against your own "
@@ -38,7 +51,8 @@ _HINT = (
 
 def _missing(path, label):
     """Return a skipif marker that fires when a generated artifact is absent."""
-    return pytest.mark.skipif(not path.exists(), reason=f"{label} {_HINT}")
+    absent = path is None or not path.exists()
+    return pytest.mark.skipif(absent, reason=f"{label} {_HINT}")
 
 
 requires_chopped = _missing(CHOPPED_DIR, "generated chopped CSVs")
@@ -246,7 +260,7 @@ class TestPipelineState:
 
     @requires_ledger
     def test_ledger_exists(self):
-        assert LEDGER.exists()
+        assert LEDGER is not None and LEDGER.exists()
 
     @requires_ledger
     def test_ledger_coverage(self):
