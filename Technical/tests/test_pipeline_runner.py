@@ -1,4 +1,5 @@
 """Test the pipeline runner CLI."""
+import os
 import pytest
 import subprocess
 import sys
@@ -32,11 +33,22 @@ class TestPipelineRunner:
         combined = (result.stdout + result.stderr).lower()
         assert "legacy" in combined or "process" in combined
 
+    @pytest.mark.skipif(
+        bool(os.environ.get("GERHARD_SKIP_NETWORK_TESTS")),
+        reason="GERHARD_SKIP_NETWORK_TESTS is set: --check probes live data sources",
+    )
     def test_check_mode(self):
-        """--check should run data completeness check."""
+        """--check should run data completeness check.
+
+        --check probes live data sources over the network, so its wall time depends
+        on remote latency: ~31 s run on its own, but over 60 s when the rest of the
+        suite is competing for the same connections. The timeout is 180 s to stop
+        that from reading as a failure; set GERHARD_SKIP_NETWORK_TESTS to skip it
+        entirely (offline or CI-without-egress). It runs by default.
+        """
         result = subprocess.run(
             [sys.executable, str(RUNNER), "--check"],
-            capture_output=True, text=True, timeout=60
+            capture_output=True, text=True, timeout=180
         )
         assert result.returncode == 0
         assert "DATA" in result.stdout.upper() or "source" in result.stdout.lower()
