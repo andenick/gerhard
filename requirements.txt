@@ -25,3 +25,4 @@ flask-cors>=4.0.0      # API CORS support
 # babel, iso639, iso3166) plus statsmodels. They are deliberately NOT
 # required here -- install them with:
 #     pip install -r requirements-experimental.txt
+pytest>=8.0,<10                     # test runner - the README Quick Start runs pytest (H2 completion, 2026-08-05)
