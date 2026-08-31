@@ -23,6 +23,17 @@ site_data/
 !/data/
 !/data/MANIFEST.md
 
+# --- Anu replication package: produced data is never committed ---
+!anu/data/raw/
+!anu/data/processed/
+!anu/data/final/
+/anu/data/raw/*
+/anu/data/processed/*
+/anu/data/final/*
+!/anu/data/raw/.gitkeep
+!/anu/data/processed/.gitkeep
+!/anu/data/final/.gitkeep
+
 # --- Internal docs / process / agent files (never publish) ---
 .claude/
 CLAUDE.md
