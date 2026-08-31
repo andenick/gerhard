@@ -1,0 +1,1467 @@
+{
+  "schema_version": "1.0",
+  "project": "gerhard",
+  "generated_at": "2026-08-31",
+  "series": [
+    {
+      "series_id": "S001",
+      "title": "Standardized Tax Data",
+      "description": "World Bank tax revenue indicators standardized with country codes and year alignment",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L00_download_worldbank_tax.py",
+          "Technical/src/pipeline/P_process/P00_standardize_tax_data.py"
+        ],
+        "transformations": [],
+        "module": "tax_revenue",
+        "output_file": "Technical/data/processed/standardized_tax_data.xlsx"
+      },
+      "units": "percent_gdp",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1972",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "provisional",
+        "notes": "Tier-2 intermediate panel: consumed by the cleaning stage, not served directly. Serves the site's live-refresh lane (adapter: worldbank)."
+      }
+    },
+    {
+      "series_id": "S002",
+      "title": "Clean Tax Panel",
+      "description": "Cleaned tax panel with outlier removal, balanced country coverage, Sudan 638% correction",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Source indicators merged with GDP denominators and recomputed ratios (percent of GDP / percent of revenue).",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L00_download_worldbank_tax.py",
+          "Technical/src/pipeline/P_process/P40_clean_tax_data.py"
+        ],
+        "transformations": [],
+        "module": "tax_revenue",
+        "output_file": "Outputs/Data/clean_tax_panel.xlsx"
+      },
+      "units": "percent_gdp",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1990",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: worldbank)."
+      }
+    },
+    {
+      "series_id": "S003",
+      "title": "Disaggregated Expenditure Panel",
+      "description": "Government expenditure disaggregated by category from World Bank WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L55_extract_wdi_fiscal.py",
+          "Technical/src/pipeline/P_process/P45_disaggregate_expenditure.py"
+        ],
+        "transformations": [],
+        "module": "expenditure",
+        "output_file": "Outputs/Data/expenditure_panel.xlsx"
+      },
+      "units": "percent_gdp",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1990",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: worldbank)."
+      }
+    },
+    {
+      "series_id": "S004",
+      "title": "Disaggregated Debt Panel",
+      "description": "Public debt disaggregated by instrument type from World Bank WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L75_extract_wdi_debt.py",
+          "Technical/src/pipeline/P_process/P50_disaggregate_debt.py"
+        ],
+        "transformations": [],
+        "module": "public_debt",
+        "output_file": "Outputs/Data/debt_panel.xlsx"
+      },
+      "units": "percent_gdp",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1990",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: worldbank)."
+      }
+    },
+    {
+      "series_id": "S005",
+      "title": "Enriched Tax Panel (GDP-integrated)",
+      "description": "Tax panel enriched with World Bank WDI GDP data for per-capita and level calculations",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Source indicators merged with GDP denominators and recomputed ratios (percent of GDP / percent of revenue).",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L50_checkout_wdi_gdp.py",
+          "Technical/src/pipeline/P_process/P55_integrate_wdi_gdp.py"
+        ],
+        "transformations": [],
+        "module": "tax_revenue",
+        "output_file": "Outputs/Data/enriched_tax_panel.xlsx"
+      },
+      "units": "mixed (percent_gdp, usd_per_capita, billions_usd)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1990",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: worldbank)."
+      }
+    },
+    {
+      "series_id": "S006",
+      "title": "Master Fiscal Panel",
+      "description": "Unified fiscal panel merging tax + expenditure + debt + GDP (29 columns)",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Composite merge of multiple upstream panels on country-year keys.",
+        "scripts": [
+          "Technical/src/pipeline/P_process/P60_build_master_panel.py"
+        ],
+        "transformations": [],
+        "module": "tax_revenue",
+        "output_file": "Outputs/Data/master_fiscal_panel.xlsx"
+      },
+      "units": "mixed",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1990",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: worldbank)."
+      }
+    },
+    {
+      "series_id": "S007",
+      "title": "Revenue Composition Panel",
+      "description": "Tax revenue decomposed by type: income, goods/services, trade, other",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L55_extract_wdi_fiscal.py",
+          "Technical/src/pipeline/P_process/P65_build_revenue_composition.py"
+        ],
+        "transformations": [],
+        "module": "tax_revenue",
+        "output_file": "Outputs/Data/revenue_composition_panel.xlsx"
+      },
+      "units": "percent_revenue",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1972",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S008",
+      "title": "Expenditure Composition Panel",
+      "description": "Government expenditure decomposed by economic classification",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L77_extract_wdi_expenditure_detail.py",
+          "Technical/src/pipeline/P_process/P70_build_expenditure_composition.py"
+        ],
+        "transformations": [],
+        "module": "expenditure",
+        "output_file": "Outputs/Data/expenditure_composition_panel.xlsx"
+      },
+      "units": "percent_gdp",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1972",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S009",
+      "title": "Balance of Payments Panel",
+      "description": "Current account, financial account, trade balance, FDI from WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L60_extract_wdi_bop.py",
+          "Technical/src/pipeline/P_process/P75_build_bop_panel.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/bop_panel.xlsx"
+      },
+      "units": "mixed (percent_gdp, billions_usd)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S010",
+      "title": "Financial Sector Panel",
+      "description": "Bank credit, M2, stock market cap, insurance from WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L76_extract_wdi_financial.py",
+          "Technical/src/pipeline/P_process/P76_build_financial_sector_panel.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/financial_sector_panel.xlsx"
+      },
+      "units": "percent_gdp",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S011",
+      "title": "Expenditure Functions Panel",
+      "description": "Government expenditure by functional category (COFOG-adjacent) from WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L77_extract_wdi_expenditure_detail.py",
+          "Technical/src/pipeline/P_process/P77_build_expenditure_functions_panel.py"
+        ],
+        "transformations": [],
+        "module": "expenditure",
+        "output_file": "Outputs/Data/expenditure_functions_panel.xlsx"
+      },
+      "units": "percent_gdp",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S012",
+      "title": "Income Panel",
+      "description": "GNI, adjusted net national income, household consumption from WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L78_extract_wdi_income_detail.py",
+          "Technical/src/pipeline/P_process/P78_build_income_panel.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/income_panel.xlsx"
+      },
+      "units": "mixed (current_usd, percent_gdp)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S013",
+      "title": "Labor Panel",
+      "description": "Employment, unemployment, labor force participation from WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L79_extract_wdi_labor.py",
+          "Technical/src/pipeline/P_process/P79_build_labor_panel.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/labor_panel.xlsx"
+      },
+      "units": "mixed (percent, ratio)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1990",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S014",
+      "title": "Exchange Rate Panel",
+      "description": "Official exchange rate, real effective exchange rate, PPP from WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L70_extract_wdi_exchange.py",
+          "Technical/src/pipeline/P_process/P80_build_exchange_panel.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/exchange_rate_panel.xlsx"
+      },
+      "units": "mixed (lcu_per_usd, index)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S015",
+      "title": "Trade Panel",
+      "description": "Exports, imports, trade openness, terms of trade from WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L65_extract_wdi_trade.py",
+          "Technical/src/pipeline/P_process/P85_build_trade_panel.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/trade_panel.xlsx"
+      },
+      "units": "mixed (percent_gdp, billions_usd)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S016",
+      "title": "Debt Composition Panel",
+      "description": "External vs domestic debt, short vs long term, debt service ratios",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L75_extract_wdi_debt.py",
+          "Technical/src/pipeline/P_process/P90_build_debt_composition.py"
+        ],
+        "transformations": [],
+        "module": "public_debt",
+        "output_file": "Outputs/Data/debt_composition_panel.xlsx"
+      },
+      "units": "mixed (percent_gdp, percent_gni, percent_exports)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1970",
+        "end": "2023"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S017",
+      "title": "Social Outcomes Panel",
+      "description": "Life expectancy, infant mortality, education enrollment from WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L80_extract_wdi_social.py",
+          "Technical/src/pipeline/P_process/P95_build_social_panel.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/social_outcomes_panel.xlsx"
+      },
+      "units": "mixed (years, per_1000, percent)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S018",
+      "title": "National Accounts Panel",
+      "description": "GDP components, savings, investment, government consumption from WDI",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L85_extract_wdi_national_accounts.py",
+          "Technical/src/pipeline/P_process/P97_build_national_accounts.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/national_accounts_panel.xlsx"
+      },
+      "units": "mixed (percent_gdp, current_usd)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S019",
+      "title": "Aggregates Panel",
+      "description": "Regional and income-group aggregated fiscal indicators",
+      "source": {
+        "name": "World Bank World Development Indicators (WDI)",
+        "url": "https://datatopics.worldbank.org/world-development-indicators/",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Composite merge of multiple upstream panels on country-year keys.",
+        "scripts": [
+          "Technical/src/pipeline/P_process/P98_build_aggregates.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/aggregates_panel.xlsx"
+      },
+      "units": "mixed",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank World Development Indicators (WDI) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S020",
+      "title": "WID Inequality Panel",
+      "description": "Top income shares, Gini, wealth distribution from World Inequality Database",
+      "source": {
+        "name": "World Inequality Database (WID.world)",
+        "url": "https://wid.world/",
+        "retrieved": "2026-05-12",
+        "license": "See https://wid.world/copyright/ (attribution required)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L90_extract_wid_inequality.py",
+          "Technical/src/pipeline/P_process/P100_integrate_wid_inequality.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/inequality_panel.xlsx"
+      },
+      "units": "mixed (share, index)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1807",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Inequality Database (WID.world) vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S021",
+      "title": "IMF WEO Panel",
+      "description": "IMF World Economic Outlook macroeconomic indicators and forecasts",
+      "source": {
+        "name": "IMF World Economic Outlook database",
+        "url": "https://www.imf.org/en/Publications/WEO/weo-database",
+        "retrieved": "2026-05-12",
+        "license": "IMF terms of use, free with attribution"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L95_extract_imf_weo.py",
+          "Technical/src/pipeline/P_process/P105_integrate_imf_weo.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/imf_weo_enriched.xlsx"
+      },
+      "units": "mixed",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1980",
+        "end": "2030"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Includes WEO projection years beyond current vintages (to 2030)."
+      }
+    },
+    {
+      "series_id": "S022",
+      "title": "US Monthly Treasury Statement Panel",
+      "description": "US federal receipts and outlays by category from Treasury MTS",
+      "source": {
+        "name": "US Treasury Fiscal Data API",
+        "url": "https://fiscaldata.treasury.gov/api-documentation/",
+        "retrieved": "2026-05-12",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L106_fetch_mts_receipts_outlays.py",
+          "Technical/src/pipeline/P_process/P106_build_mts_panel.py"
+        ],
+        "transformations": [],
+        "module": "us_treasury",
+        "output_file": "Outputs/Data/us_mts_panel.xlsx"
+      },
+      "units": "millions_usd",
+      "frequency": "monthly",
+      "coverage": {
+        "start": "2015",
+        "end": "2026"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: treasury)."
+      }
+    },
+    {
+      "series_id": "S023",
+      "title": "Treasury Interest Rates Panel",
+      "description": "Average interest rates on US Treasury securities by maturity",
+      "source": {
+        "name": "US Treasury Fiscal Data API",
+        "url": "https://fiscaldata.treasury.gov/api-documentation/",
+        "retrieved": "2026-05-12",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L108_fetch_avg_interest_rates.py",
+          "Technical/src/pipeline/P_process/P108_build_interest_rates_panel.py"
+        ],
+        "transformations": [],
+        "module": "us_treasury",
+        "output_file": "Outputs/Data/treasury_interest_rates_panel.xlsx"
+      },
+      "units": "percent",
+      "frequency": "monthly",
+      "coverage": {
+        "start": "2001",
+        "end": "2026"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: treasury)."
+      }
+    },
+    {
+      "series_id": "S024",
+      "title": "Governance Panel",
+      "description": "World Governance Indicators: voice, stability, effectiveness, regulation, rule of law, corruption",
+      "source": {
+        "name": "World Bank Worldwide Governance Indicators",
+        "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+        "retrieved": "2026-05-12",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L100_extract_wgi.py",
+          "Technical/src/pipeline/P_process/P110_integrate_governance.py"
+        ],
+        "transformations": [],
+        "module": "global_comparative",
+        "output_file": "Outputs/Data/governance_panel.xlsx"
+      },
+      "units": "index (-2.5 to 2.5)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1996",
+        "end": "2023"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Panel built from the World Bank Worldwide Governance Indicators vintage documented in the DPR."
+      }
+    },
+    {
+      "series_id": "S025",
+      "title": "US Monetary Panel",
+      "description": "FRED monetary aggregates: M1, M2, monetary base, velocity",
+      "source": {
+        "name": "FRED, Federal Reserve Bank of St. Louis",
+        "url": "https://fred.stlouisfed.org/",
+        "retrieved": "2026-05-12",
+        "license": "FRED terms of use, free with attribution (https://fred.stlouisfed.org/fred-terms-of-use)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L111_fetch_fred_monetary.py",
+          "Technical/src/pipeline/P_process/P111_build_monetary_panel.py"
+        ],
+        "transformations": [],
+        "module": "us_treasury",
+        "output_file": "Outputs/Data/us_monetary_panel.xlsx"
+      },
+      "units": "mixed (billions_usd, ratio)",
+      "frequency": "mixed (daily/monthly)",
+      "coverage": {
+        "start": "1954-07",
+        "end": "2026-03"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: fred)."
+      }
+    },
+    {
+      "series_id": "S026",
+      "title": "MSPD Panel",
+      "description": "Monthly Statement of the Public Debt — $30.6T outstanding, security-level detail",
+      "source": {
+        "name": "US Treasury Fiscal Data API",
+        "url": "https://fiscaldata.treasury.gov/api-documentation/",
+        "retrieved": "2026-05-12",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py",
+          "Technical/src/pipeline/P_process/P115_build_mspd_panel.py"
+        ],
+        "transformations": [],
+        "module": "us_treasury",
+        "output_file": "Output/Data/treasury_security_panel.xlsx"
+      },
+      "units": "millions_usd",
+      "frequency": "monthly",
+      "coverage": {
+        "start": "2001-01",
+        "end": "2026-02"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: treasury)."
+      }
+    },
+    {
+      "series_id": "S027",
+      "title": "Yield Curve Panel",
+      "description": "Daily US Treasury yield curves (19 maturities, 1954-present)",
+      "source": {
+        "name": "FRED, Federal Reserve Bank of St. Louis",
+        "url": "https://fred.stlouisfed.org/",
+        "retrieved": "2026-05-12",
+        "license": "FRED terms of use, free with attribution (https://fred.stlouisfed.org/fred-terms-of-use)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L110_fetch_yield_curves.py",
+          "Technical/src/pipeline/P_process/P120_build_yield_curve_panel.py"
+        ],
+        "transformations": [],
+        "module": "us_treasury",
+        "output_file": "Outputs/Data/yield_curve_daily.xlsx"
+      },
+      "units": "percent",
+      "frequency": "daily",
+      "coverage": {
+        "start": "1954-07",
+        "end": "2026-04"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: fred)."
+      }
+    },
+    {
+      "series_id": "S028",
+      "title": "Treasury Auction Panel",
+      "description": "US Treasury auction results — bid-to-cover, high yield, tail by security type",
+      "source": {
+        "name": "US Treasury Fiscal Data API",
+        "url": "https://fiscaldata.treasury.gov/api-documentation/",
+        "retrieved": "2026-05-12",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "Direct extraction of source indicators into a standardized country-year panel; no derived quantities.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L115_fetch_treasury_auctions.py",
+          "Technical/src/pipeline/P_process/P125_build_auction_panel.py"
+        ],
+        "transformations": [],
+        "module": "us_treasury",
+        "output_file": "Outputs/Data/treasury_auction_panel.xlsx"
+      },
+      "units": "mixed (percent, ratio, billions_usd)",
+      "frequency": "monthly (auction months)",
+      "coverage": {
+        "start": "1979-10",
+        "end": "2026-04"
+      },
+      "quality": {
+        "status": "verified",
+        "notes": "Serves the site's live-refresh lane (adapter: treasury)."
+      }
+    },
+    {
+      "series_id": "US01",
+      "title": "US historical tax trends 1913-2024",
+      "description": "Federal receipts, outlays and tax-mix trends from 1913 to 2024.",
+      "source": {
+        "name": "US DINA (Piketty-Saez-Zucman) / IRS SOI / OMB historical tables / OECD Revenue Statistics",
+        "url": "https://gabriel-zucman.eu/usdina/",
+        "retrieved": "2026-08-04",
+        "license": "See source terms; US DINA files are provided for research use with attribution."
+      },
+      "construction": {
+        "method": "Country-module build: DINA workbooks plus IRS/OMB/OECD extracts merged by the US analysis scripts.",
+        "scripts": [
+          "Technical/src/extract_dina_tables.py",
+          "Technical/src/enhance_us_analysis.py",
+          "Technical/src/integrate_expenditure_data.py"
+        ],
+        "transformations": [
+          "percentile shares",
+          "level merge on year"
+        ],
+        "module": "us_history",
+        "output_file": null,
+        "site_key": "us_tax_1913_2024"
+      },
+      "units": "mixed (shares, percent, nominal USD)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1913",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "provisional",
+        "notes": "Site dataset regenerated by the US country module; state/local panel inputs are not fully automated (see repo data/MANIFEST.md)."
+      }
+    },
+    {
+      "series_id": "US02",
+      "title": "US top income shares",
+      "description": "Top income shares (top 1/10/0.1/0.01%) from Distributional National Accounts.",
+      "source": {
+        "name": "US DINA (Piketty-Saez-Zucman) / IRS SOI / OMB historical tables / OECD Revenue Statistics",
+        "url": "https://gabriel-zucman.eu/usdina/",
+        "retrieved": "2026-08-04",
+        "license": "See source terms; US DINA files are provided for research use with attribution."
+      },
+      "construction": {
+        "method": "Country-module build: DINA workbooks plus IRS/OMB/OECD extracts merged by the US analysis scripts.",
+        "scripts": [
+          "Technical/src/extract_dina_tables.py",
+          "Technical/src/enhance_us_analysis.py",
+          "Technical/src/integrate_expenditure_data.py"
+        ],
+        "transformations": [
+          "percentile shares",
+          "level merge on year"
+        ],
+        "module": "us_history",
+        "output_file": null,
+        "site_key": "us_top_income_shares"
+      },
+      "units": "mixed (shares, percent, nominal USD)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1913",
+        "end": "2020"
+      },
+      "quality": {
+        "status": "provisional",
+        "notes": "Site dataset regenerated by the US country module; state/local panel inputs are not fully automated (see repo data/MANIFEST.md)."
+      }
+    },
+    {
+      "series_id": "US03",
+      "title": "US government expenditure",
+      "description": "US government expenditure aggregates by level of government.",
+      "source": {
+        "name": "US DINA (Piketty-Saez-Zucman) / IRS SOI / OMB historical tables / OECD Revenue Statistics",
+        "url": "https://gabriel-zucman.eu/usdina/",
+        "retrieved": "2026-08-04",
+        "license": "See source terms; US DINA files are provided for research use with attribution."
+      },
+      "construction": {
+        "method": "Country-module build: DINA workbooks plus IRS/OMB/OECD extracts merged by the US analysis scripts.",
+        "scripts": [
+          "Technical/src/extract_dina_tables.py",
+          "Technical/src/enhance_us_analysis.py",
+          "Technical/src/integrate_expenditure_data.py"
+        ],
+        "transformations": [
+          "percentile shares",
+          "level merge on year"
+        ],
+        "module": "us_history",
+        "output_file": null,
+        "site_key": "us_government_expenditure"
+      },
+      "units": "mixed (shares, percent, nominal USD)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1960",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "provisional",
+        "notes": "Site dataset regenerated by the US country module; state/local panel inputs are not fully automated (see repo data/MANIFEST.md)."
+      }
+    },
+    {
+      "series_id": "US04",
+      "title": "US DINA distributional data",
+      "description": "Piketty-Saez-Zucman distributional national accounts: pre/post-tax income by percentile.",
+      "source": {
+        "name": "US DINA (Piketty-Saez-Zucman) / IRS SOI / OMB historical tables / OECD Revenue Statistics",
+        "url": "https://gabriel-zucman.eu/usdina/",
+        "retrieved": "2026-08-04",
+        "license": "See source terms; US DINA files are provided for research use with attribution."
+      },
+      "construction": {
+        "method": "Country-module build: DINA workbooks plus IRS/OMB/OECD extracts merged by the US analysis scripts.",
+        "scripts": [
+          "Technical/src/extract_dina_tables.py",
+          "Technical/src/enhance_us_analysis.py",
+          "Technical/src/integrate_expenditure_data.py"
+        ],
+        "transformations": [
+          "percentile shares",
+          "level merge on year"
+        ],
+        "module": "us_history",
+        "output_file": null,
+        "site_key": "us_dina_distributional"
+      },
+      "units": "mixed (shares, percent, nominal USD)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "1913",
+        "end": "2020"
+      },
+      "quality": {
+        "status": "provisional",
+        "notes": "Site dataset regenerated by the US country module; state/local panel inputs are not fully automated (see repo data/MANIFEST.md)."
+      }
+    },
+    {
+      "series_id": "US05",
+      "title": "US federal vs state tax analysis",
+      "description": "Federal vs state/local tax composition analysis.",
+      "source": {
+        "name": "US DINA (Piketty-Saez-Zucman) / IRS SOI / OMB historical tables / OECD Revenue Statistics",
+        "url": "https://gabriel-zucman.eu/usdina/",
+        "retrieved": "2026-08-04",
+        "license": "See source terms; US DINA files are provided for research use with attribution."
+      },
+      "construction": {
+        "method": "Country-module build: DINA workbooks plus IRS/OMB/OECD extracts merged by the US analysis scripts.",
+        "scripts": [
+          "Technical/src/extract_dina_tables.py",
+          "Technical/src/enhance_us_analysis.py",
+          "Technical/src/integrate_expenditure_data.py"
+        ],
+        "transformations": [
+          "percentile shares",
+          "level merge on year"
+        ],
+        "module": "us_history",
+        "output_file": null,
+        "site_key": "us_federal_state_tax"
+      },
+      "units": "mixed (shares, percent, nominal USD)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "2022",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "provisional",
+        "notes": "Site dataset regenerated by the US country module; state/local panel inputs are not fully automated (see repo data/MANIFEST.md)."
+      }
+    },
+    {
+      "series_id": "US06",
+      "title": "US state tax estimates",
+      "description": "State-level tax revenue estimates.",
+      "source": {
+        "name": "US DINA (Piketty-Saez-Zucman) / IRS SOI / OMB historical tables / OECD Revenue Statistics",
+        "url": "https://gabriel-zucman.eu/usdina/",
+        "retrieved": "2026-08-04",
+        "license": "See source terms; US DINA files are provided for research use with attribution."
+      },
+      "construction": {
+        "method": "Country-module build: DINA workbooks plus IRS/OMB/OECD extracts merged by the US analysis scripts.",
+        "scripts": [
+          "Technical/src/extract_dina_tables.py",
+          "Technical/src/enhance_us_analysis.py",
+          "Technical/src/integrate_expenditure_data.py"
+        ],
+        "transformations": [
+          "percentile shares",
+          "level merge on year"
+        ],
+        "module": "us_history",
+        "output_file": null,
+        "site_key": "us_state_tax_estimates"
+      },
+      "units": "mixed (shares, percent, nominal USD)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "2022",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "provisional",
+        "notes": "Site dataset regenerated by the US country module; state/local panel inputs are not fully automated (see repo data/MANIFEST.md)."
+      }
+    },
+    {
+      "series_id": "US07",
+      "title": "US tax distribution extended 2024",
+      "description": "Cross-sectional distribution of the 2024 federal tax burden by income percentile.",
+      "source": {
+        "name": "US DINA (Piketty-Saez-Zucman) / IRS SOI / OMB historical tables / OECD Revenue Statistics",
+        "url": "https://gabriel-zucman.eu/usdina/",
+        "retrieved": "2026-08-04",
+        "license": "See source terms; US DINA files are provided for research use with attribution."
+      },
+      "construction": {
+        "method": "Country-module build: DINA workbooks plus IRS/OMB/OECD extracts merged by the US analysis scripts.",
+        "scripts": [
+          "Technical/src/extract_dina_tables.py",
+          "Technical/src/enhance_us_analysis.py",
+          "Technical/src/integrate_expenditure_data.py"
+        ],
+        "transformations": [
+          "percentile shares",
+          "level merge on year"
+        ],
+        "module": "us_history",
+        "output_file": null,
+        "site_key": "us_tax_dist_2024"
+      },
+      "units": "mixed (shares, percent, nominal USD)",
+      "frequency": "cross-sectional (annual inputs)",
+      "coverage": {
+        "start": "2022",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "provisional",
+        "notes": "Site dataset regenerated by the US country module; state/local panel inputs are not fully automated (see repo data/MANIFEST.md)."
+      }
+    },
+    {
+      "series_id": "US08",
+      "title": "US vs OECD tax comparison",
+      "description": "US vs OECD-average tax comparison on standard metrics (static table).",
+      "source": {
+        "name": "US DINA (Piketty-Saez-Zucman) / IRS SOI / OMB historical tables / OECD Revenue Statistics",
+        "url": "https://gabriel-zucman.eu/usdina/",
+        "retrieved": "2026-08-04",
+        "license": "See source terms; US DINA files are provided for research use with attribution."
+      },
+      "construction": {
+        "method": "Country-module build: DINA workbooks plus IRS/OMB/OECD extracts merged by the US analysis scripts.",
+        "scripts": [
+          "Technical/src/extract_dina_tables.py",
+          "Technical/src/enhance_us_analysis.py",
+          "Technical/src/integrate_expenditure_data.py"
+        ],
+        "transformations": [
+          "percentile shares",
+          "level merge on year"
+        ],
+        "module": "us_history",
+        "output_file": null,
+        "site_key": "us_vs_oecd"
+      },
+      "units": "mixed (shares, percent, nominal USD)",
+      "frequency": "cross-sectional",
+      "coverage": {
+        "start": null,
+        "end": null
+      },
+      "quality": {
+        "status": "provisional",
+        "notes": "Site dataset regenerated by the US country module; state/local panel inputs are not fully automated (see repo data/MANIFEST.md)."
+      }
+    },
+    {
+      "series_id": "TR01",
+      "title": "Treasury comprehensive time series",
+      "description": "Marketable Treasury outstanding by security class, monthly.",
+      "source": {
+        "name": "US Treasury Monthly Statement of the Public Debt (MSPD), via Fiscal Data",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "retrieved": "2026-08-04",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "MSPD tables fetched from the Fiscal Data API, then duration/maturity analyses computed by the Treasury-market analysis module.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py"
+        ],
+        "transformations": [
+          "maturity bucketing",
+          "Macaulay duration weighting"
+        ],
+        "module": "treasury_market",
+        "output_file": null,
+        "site_key": "treasury_comprehensive_ts"
+      },
+      "units": "mixed (millions USD, years of duration)",
+      "frequency": "monthly",
+      "coverage": {
+        "start": "2000-01",
+        "end": "2020-12"
+      },
+      "quality": {
+        "status": "known_issues",
+        "notes": "TODO: extract - the MSPD analysis module that computes duration/QE outputs is not shipped in this repo yet; only the raw-table fetch (L105) and panel build (P115) are."
+      }
+    },
+    {
+      "series_id": "TR02",
+      "title": "Duration comparison (by security)",
+      "description": "Macaulay duration vs outstanding amount by security issue.",
+      "source": {
+        "name": "US Treasury Monthly Statement of the Public Debt (MSPD), via Fiscal Data",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "retrieved": "2026-08-04",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "MSPD tables fetched from the Fiscal Data API, then duration/maturity analyses computed by the Treasury-market analysis module.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py"
+        ],
+        "transformations": [
+          "maturity bucketing",
+          "Macaulay duration weighting"
+        ],
+        "module": "treasury_market",
+        "output_file": null,
+        "site_key": "duration_comparison"
+      },
+      "units": "mixed (millions USD, years of duration)",
+      "frequency": "cross-sectional",
+      "coverage": {
+        "start": "2024",
+        "end": "2024"
+      },
+      "quality": {
+        "status": "known_issues",
+        "notes": "TODO: extract - the MSPD analysis module that computes duration/QE outputs is not shipped in this repo yet; only the raw-table fetch (L105) and panel build (P115) are."
+      }
+    },
+    {
+      "series_id": "TR03",
+      "title": "Duration metrics with differences",
+      "description": "Security-level duration metrics cross-walked across two table vintages.",
+      "source": {
+        "name": "US Treasury Monthly Statement of the Public Debt (MSPD), via Fiscal Data",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "retrieved": "2026-08-04",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "MSPD tables fetched from the Fiscal Data API, then duration/maturity analyses computed by the Treasury-market analysis module.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py"
+        ],
+        "transformations": [
+          "maturity bucketing",
+          "Macaulay duration weighting"
+        ],
+        "module": "treasury_market",
+        "output_file": null,
+        "site_key": "duration_metrics_diff"
+      },
+      "units": "mixed (millions USD, years of duration)",
+      "frequency": "cross-sectional",
+      "coverage": {
+        "start": null,
+        "end": null
+      },
+      "quality": {
+        "status": "known_issues",
+        "notes": "TODO: extract - the MSPD analysis module that computes duration/QE outputs is not shipped in this repo yet; only the raw-table fetch (L105) and panel build (P115) are."
+      }
+    },
+    {
+      "series_id": "TR04",
+      "title": "QE duration extraction timeline",
+      "description": "Monthly duration extraction impact of Federal Reserve QE programs.",
+      "source": {
+        "name": "US Treasury Monthly Statement of the Public Debt (MSPD), via Fiscal Data",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "retrieved": "2026-08-04",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "MSPD tables fetched from the Fiscal Data API, then duration/maturity analyses computed by the Treasury-market analysis module.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py"
+        ],
+        "transformations": [
+          "maturity bucketing",
+          "Macaulay duration weighting"
+        ],
+        "module": "treasury_market",
+        "output_file": null,
+        "site_key": "qe_duration_timeline"
+      },
+      "units": "mixed (millions USD, years of duration)",
+      "frequency": "monthly",
+      "coverage": {
+        "start": "2008-01",
+        "end": "2024-12"
+      },
+      "quality": {
+        "status": "known_issues",
+        "notes": "TODO: extract - the MSPD analysis module that computes duration/QE outputs is not shipped in this repo yet; only the raw-table fetch (L105) and panel build (P115) are."
+      }
+    },
+    {
+      "series_id": "TR05",
+      "title": "QE program impact summary",
+      "description": "Per-program summary of QE purchases and duration impact.",
+      "source": {
+        "name": "US Treasury Monthly Statement of the Public Debt (MSPD), via Fiscal Data",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "retrieved": "2026-08-04",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "MSPD tables fetched from the Fiscal Data API, then duration/maturity analyses computed by the Treasury-market analysis module.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py"
+        ],
+        "transformations": [
+          "maturity bucketing",
+          "Macaulay duration weighting"
+        ],
+        "module": "treasury_market",
+        "output_file": null,
+        "site_key": "qe_program_impact"
+      },
+      "units": "mixed (millions USD, years of duration)",
+      "frequency": "cross-sectional",
+      "coverage": {
+        "start": null,
+        "end": null
+      },
+      "quality": {
+        "status": "known_issues",
+        "notes": "TODO: extract - the MSPD analysis module that computes duration/QE outputs is not shipped in this repo yet; only the raw-table fetch (L105) and panel build (P115) are."
+      }
+    },
+    {
+      "series_id": "TR06",
+      "title": "Treasury monthly summary",
+      "description": "Monthly Treasury outstanding summary aggregates.",
+      "source": {
+        "name": "US Treasury Monthly Statement of the Public Debt (MSPD), via Fiscal Data",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "retrieved": "2026-08-04",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "MSPD tables fetched from the Fiscal Data API, then duration/maturity analyses computed by the Treasury-market analysis module.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py"
+        ],
+        "transformations": [
+          "maturity bucketing",
+          "Macaulay duration weighting"
+        ],
+        "module": "treasury_market",
+        "output_file": null,
+        "site_key": "treasury_monthly"
+      },
+      "units": "mixed (millions USD, years of duration)",
+      "frequency": "monthly",
+      "coverage": {
+        "start": "2001-01",
+        "end": "2023-04"
+      },
+      "quality": {
+        "status": "known_issues",
+        "notes": "TODO: extract - the MSPD analysis module that computes duration/QE outputs is not shipped in this repo yet; only the raw-table fetch (L105) and panel build (P115) are."
+      }
+    },
+    {
+      "series_id": "TR07",
+      "title": "Treasury annual summary",
+      "description": "Annual Treasury outstanding summary aggregates.",
+      "source": {
+        "name": "US Treasury Monthly Statement of the Public Debt (MSPD), via Fiscal Data",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "retrieved": "2026-08-04",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "MSPD tables fetched from the Fiscal Data API, then duration/maturity analyses computed by the Treasury-market analysis module.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py"
+        ],
+        "transformations": [
+          "maturity bucketing",
+          "Macaulay duration weighting"
+        ],
+        "module": "treasury_market",
+        "output_file": null,
+        "site_key": "treasury_annual"
+      },
+      "units": "mixed (millions USD, years of duration)",
+      "frequency": "annual",
+      "coverage": {
+        "start": "2001",
+        "end": "2023"
+      },
+      "quality": {
+        "status": "known_issues",
+        "notes": "TODO: extract - the MSPD analysis module that computes duration/QE outputs is not shipped in this repo yet; only the raw-table fetch (L105) and panel build (P115) are."
+      }
+    },
+    {
+      "series_id": "TR08",
+      "title": "Treasury market regulatory timeline",
+      "description": "Key regulatory and market-structure events in the Treasury market.",
+      "source": {
+        "name": "US Treasury Monthly Statement of the Public Debt (MSPD), via Fiscal Data",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "retrieved": "2026-08-04",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "MSPD tables fetched from the Fiscal Data API, then duration/maturity analyses computed by the Treasury-market analysis module.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py"
+        ],
+        "transformations": [
+          "maturity bucketing",
+          "Macaulay duration weighting"
+        ],
+        "module": "treasury_market",
+        "output_file": null,
+        "site_key": "regulatory_timeline"
+      },
+      "units": "mixed (millions USD, years of duration)",
+      "frequency": "irregular",
+      "coverage": {
+        "start": "2008-11",
+        "end": "2024-09"
+      },
+      "quality": {
+        "status": "known_issues",
+        "notes": "TODO: extract - the MSPD analysis module that computes duration/QE outputs is not shipped in this repo yet; only the raw-table fetch (L105) and panel build (P115) are."
+      }
+    },
+    {
+      "series_id": "TR09",
+      "title": "Duration and outstanding comprehensive analysis",
+      "description": "Monthly portfolio duration vs outstanding analysis across security types.",
+      "source": {
+        "name": "US Treasury Monthly Statement of the Public Debt (MSPD), via Fiscal Data",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "retrieved": "2026-08-04",
+        "license": "Public domain (U.S. federal government work)"
+      },
+      "construction": {
+        "method": "MSPD tables fetched from the Fiscal Data API, then duration/maturity analyses computed by the Treasury-market analysis module.",
+        "scripts": [
+          "Technical/src/pipeline/L_load/L105_fetch_mspd_tables.py"
+        ],
+        "transformations": [
+          "maturity bucketing",
+          "Macaulay duration weighting"
+        ],
+        "module": "treasury_market",
+        "output_file": null,
+        "site_key": "duration_outstanding"
+      },
+      "units": "mixed (millions USD, years of duration)",
+      "frequency": "monthly",
+      "coverage": {
+        "start": "2000-01",
+        "end": "2024-12"
+      },
+      "quality": {
+        "status": "known_issues",
+        "notes": "TODO: extract - the MSPD analysis module that computes duration/QE outputs is not shipped in this repo yet; only the raw-table fetch (L105) and panel build (P115) are."
+      }
+    }
+  ]
+}
