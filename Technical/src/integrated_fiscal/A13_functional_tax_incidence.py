@@ -188,9 +188,9 @@ def compute_functional_incidence(oecd: pd.DataFrame) -> pd.DataFrame:
                 'labor_tax_share': labor_tax / total if total > 0 else np.nan,
                 'capital_tax_share': capital_tax / total if total > 0 else np.nan,
                 'consumption_tax_share': consumption_tax / total if total > 0 else np.nan,
-                # Shaikh interpretation: consumption ultimately borne by workers
-                'shaikh_labor_burden': (labor_tax + consumption_tax) / total if total > 0 else np.nan,
-                'shaikh_capital_burden': capital_tax / total if total > 0 else np.nan,
+                # Classical interpretation: consumption ultimately borne by workers
+                'classical_labor_burden': (labor_tax + consumption_tax) / total if total > 0 else np.nan,
+                'classical_capital_burden': capital_tax / total if total > 0 else np.nan,
             })
 
     df = pd.DataFrame(results)
@@ -217,7 +217,7 @@ def analyze_incidence_trends(incidence: pd.DataFrame) -> pd.DataFrame:
         late = grp[grp['year'] > mid_year]
 
         for col in ['labor_tax_share', 'capital_tax_share', 'consumption_tax_share',
-                   'shaikh_labor_burden', 'shaikh_capital_burden']:
+                   'classical_labor_burden', 'classical_capital_burden']:
             if col in grp.columns:
                 row[f'{col}_early'] = early[col].mean()
                 row[f'{col}_late'] = late[col].mean()
@@ -300,7 +300,7 @@ def compute_era_comparison(incidence: pd.DataFrame) -> pd.DataFrame:
 
         row = {'era': era_name, 'start': start, 'end': end, 'n_obs': len(era_data)}
         for col in ['labor_tax_share', 'capital_tax_share', 'consumption_tax_share',
-                   'shaikh_labor_burden', 'shaikh_capital_burden',
+                   'classical_labor_burden', 'classical_capital_burden',
                    'labor_tax_gdp', 'capital_tax_gdp']:
             if col in era_data.columns:
                 row[f'{col}_mean'] = era_data[col].mean()

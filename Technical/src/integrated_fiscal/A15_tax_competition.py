@@ -167,7 +167,7 @@ def analyze_revenue_laffer_test(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def cross_with_profit_rate(panel: pd.DataFrame) -> pd.DataFrame:
-    """Test Shaikh: is tax competition an equalization mechanism?"""
+    """Test the classical hypothesis: is tax competition an equalization mechanism?"""
     pwt_path = PWT_DIR / "pwt_profit_rate_panel.parquet"
     if not pwt_path.exists():
         return pd.DataFrame()

@@ -1,7 +1,7 @@
 """
 A16: Fiscal Reaction Functions
 ================================
-Standard Bohn (1998) + Shaikh extension with profit rate.
+Standard Bohn (1998) + profit-rate extension.
 Tests whether fiscal sustainability depends on profit rate regime.
 """
 
@@ -113,7 +113,7 @@ def estimate_bohn_standard(panel: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(results)
 
 
-def estimate_shaikh_extended(panel: pd.DataFrame) -> pd.DataFrame:
+def estimate_profit_rate_extended(panel: pd.DataFrame) -> pd.DataFrame:
     """Extended: fiscal_balance = α + β₁*debt(-1) + β₂*irr + β₃*growth + ε"""
     required = ['fiscal_balance', 'debt_gdp', 'irr']
     if not all(c in panel.columns for c in required):
@@ -218,16 +218,16 @@ def run() -> dict:
         logger.info(f"Bohn sustainable: {n_sust}/{len(bohn)} countries (β_debt > 0, p < 0.05)")
         logger.info(f"Avg β_debt: {bohn['beta_debt'].mean():.4f}")
 
-    # Shaikh extended
-    shaikh = estimate_shaikh_extended(panel)
-    if not shaikh.empty:
-        write_single_sheet_excel(shaikh, OUTPUT_DIR / "A16_shaikh_extended.xlsx", "ShaikhExtended")
-        n_profit_sig = shaikh['profit_rate_significant'].sum()
-        n_profit_pos = shaikh['profit_positive'].sum()
-        logger.info(f"Profit rate significant: {n_profit_sig}/{len(shaikh)} countries")
-        logger.info(f"Profit rate positive (revenue channel): {n_profit_pos}/{len(shaikh)}")
-        if 'beta_irr' in shaikh.columns:
-            logger.info(f"Avg β_irr: {shaikh['beta_irr'].mean():.4f}")
+    # Profit-rate extended
+    pr_ext = estimate_profit_rate_extended(panel)
+    if not pr_ext.empty:
+        write_single_sheet_excel(pr_ext, OUTPUT_DIR / "A16_profit_rate_extended.xlsx", "ProfitRateExtended")
+        n_profit_sig = pr_ext['profit_rate_significant'].sum()
+        n_profit_pos = pr_ext['profit_positive'].sum()
+        logger.info(f"Profit rate significant: {n_profit_sig}/{len(pr_ext)} countries")
+        logger.info(f"Profit rate positive (revenue channel): {n_profit_pos}/{len(pr_ext)}")
+        if 'beta_irr' in pr_ext.columns:
+            logger.info(f"Avg β_irr: {pr_ext['beta_irr'].mean():.4f}")
 
     # Rolling window
     rolling = rolling_window_reaction(panel)

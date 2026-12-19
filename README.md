@@ -31,6 +31,10 @@ export DATA_ROOT=/path/to/your/source-data      # e.g. contains WorldBank/WDI_CS
 
 # 3. Provide your own API key(s) — see "API keys" below.
 export FRED_API_KEY=your_free_fred_key
+
+# 4. Check the setup (names anything missing)
+cp .env.example .env        # then edit .env, or export the variables instead
+python scripts/check_setup.py
 ```
 
 `DATA_ROOT` (default `data`) is where the pipeline READS bulk source data

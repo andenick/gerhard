@@ -1,7 +1,7 @@
 """
 A46: Interest Rate Determination — The Endogenous Rate
 ========================================================
-Models interest rates as DEPENDENT on profit rates (Shaikh gravitational hypothesis).
+Models interest rates as DEPENDENT on profit rates (classical gravitational hypothesis).
 """
 
 import pandas as pd
@@ -38,7 +38,7 @@ def estimate_rate_equations(panel: pd.DataFrame) -> pd.DataFrame:
 
     specs = {
         'Eq1 Laubach (standard)': {'y': 'ltrate', 'x': ['debtgdp', 'growth', 'inflation']},
-        'Eq2 Shaikh extension': {'y': 'ltrate', 'x': ['irr_lag1', 'debtgdp', 'stir', 'inflation']},
+        'Eq2 profit-rate extension': {'y': 'ltrate', 'x': ['irr_lag1', 'debtgdp', 'stir', 'inflation']},
         'Eq3 Real rate': {'y': 'real_rate', 'x': ['irr_lag1', 'debtgdp', 'growth']},
         'Eq4 r-g spread': {'y': 'r_minus_g', 'x': ['irr_lag1', 'debtgdp', 'deficit_gdp']},
     }

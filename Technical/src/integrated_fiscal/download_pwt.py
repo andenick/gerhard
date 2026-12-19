@@ -64,7 +64,7 @@ def download_pwt():
         panel['profit_rate_irr'] = df['irr']
         logger.info(f"Using PWT built-in IRR (internal rate of return on capital)")
 
-    # Also compute output-capital ratio as Shaikh-style proxy
+    # Also compute output-capital ratio as classical-style proxy
     if 'rgdpna' in panel.columns and 'rkna' in panel.columns:
         valid_mask = (panel['rkna'] > 0) & (panel['rgdpna'] > 0)
         panel.loc[valid_mask, 'output_capital_ratio'] = (

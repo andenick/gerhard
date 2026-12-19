@@ -1,0 +1,43 @@
+# Recorded exemptions (Portable Paths Standard). Reviewed by the repository maintainer.
+
+[[allow]]
+path = "Analysis_Modules/NA_Income_Tax/recreate_tax_cyclicality_visualizations.py"
+pattern = "Anderson"
+reason = "Credits the repository author's own paper by name; author name is public under the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Analysis_Modules/NA_Income_Tax/us_fiscal_policy_comprehensive.tex"
+pattern = "Anderson"
+reason = "Bibliography entries: the author's own paper (public name) and an unrelated published article by an author with the same surname"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+pattern = "Anderson"
+reason = "Copyright holder name and a published-paper citation; author name is public under the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CITATION.cff"
+pattern = "(Anderson|Nicholas|nickanderson)"
+reason = "Citation metadata: author name and personal-site link are public under the author identity policy (email and affiliation are not kept)"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/src/integrated_fiscal/A39_phillips_fiscal.py"
+pattern = "volcker_disinflation"
+reason = "Period label for a historical monetary-policy episode named after a public figure, not a private name"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/src/integrated_fiscal/A46_interest_rate_endogenous.py"
+pattern = "'volcker'"
+reason = "Dictionary key naming a historical monetary-policy era, not a private name"
+owner = "repository-maintainer"
+review_by = 2027-06-30

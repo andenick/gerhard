@@ -3,7 +3,7 @@ A08: Cross-Country Fiscal Convergence Analysis
 ================================================
 Tests whether fiscal structures are converging globally (sigma-convergence)
 and whether poorer countries are catching up to rich-country fiscal capacity
-(beta-convergence). Connects to Shaikh's equalization-of-profit-rates framework.
+(beta-convergence). Connects to the classical equalization-of-profit-rates framework.
 
 Data: All WB panels + WDI processed (200 countries, 1960-2024)
 Output: Output/Data/integrated_fiscal/

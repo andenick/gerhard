@@ -279,7 +279,7 @@ def compute_redistribution_effort(merged: pd.DataFrame) -> pd.DataFrame:
 def analyze_labor_share_fiscal(factor_panel: pd.DataFrame) -> pd.DataFrame:
     """Test: does declining labor share correlate with fiscal changes?
 
-    Hypothesis (Shaikh framework): falling labor share → lower wage-tax base
+    Hypothesis (classical profit-rate framework): falling labor share → lower wage-tax base
     → governments shift to consumption taxes or deficit spending.
     """
     if factor_panel.empty:
