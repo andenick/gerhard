@@ -6,9 +6,9 @@ permissions:
   contents: read
 jobs:
   path-check:
-    uses: andenick/repo-portability/.github/workflows/path-check.yml@4b39557ce736d40c2a0b40bea387368400d1da0e
+    uses: andenick/repo-portability/.github/workflows/path-check.yml@03fd085e4c93eb3af341215c1f9a512652582aa0
     with:
       visibility: public
       history: true
       checker_repository: andenick/repo-portability
-      checker_ref: 4b39557ce736d40c2a0b40bea387368400d1da0e
+      checker_ref: 03fd085e4c93eb3af341215c1f9a512652582aa0
