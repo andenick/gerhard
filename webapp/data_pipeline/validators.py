@@ -16,8 +16,16 @@ def validate_fetch(new: pd.DataFrame, old: pd.DataFrame | None,
         return False, f"too few rows ({len(new)} < {min_rows})"
     id_cols = {"country_code", "country_name", "year", "date", "record_date"}
     data_cols = [c for c in new.columns if c not in id_cols]
-    if data_cols and new[data_cols].notna().sum().sum() == 0:
+    if not data_cols:
+        return False, "no measurement columns"
+    if not new[data_cols].notna().any().any():
         return False, "all data columns are NaN"
+    if old is not None and not old.empty:
+        if not old.columns.isin(new.columns).all():
+            return False, "previously present columns are missing"
+        prior = [c for c in old.columns if c not in id_cols]
+        if prior and (old[prior].notna().any() & ~new[prior].notna().any()).any():
+            return False, "a previously populated measurement is now entirely missing"
     if old is not None and not old.empty and len(new) < len(old) * shrink_tolerance:
         return False, f"row count shrank ({len(new)} < {len(old)}*{shrink_tolerance})"
     return True, "ok"

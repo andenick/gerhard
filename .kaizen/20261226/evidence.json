@@ -1,0 +1,151 @@
+{
+  "repository": "gerhard",
+  "branch": "kaizen/2026-12-26",
+  "base": "83065e30cc3ab14e890ff534cbad01653020e3f0",
+  "reference": "main",
+  "mode": "branch",
+  "entry": {
+    "status": "PASS",
+    "command": "PYTHONPATH=webapp python -m pytest -q webapp/tests",
+    "result": "30 passed, 20 skipped, 1 warning in 18.05s.",
+    "comparison": "Regression suite on base with candidate tests only — 4 failed, 26 passed, 20 skipped, 21 warnings in 29.46s."
+  },
+  "anchors": [
+    "README.md",
+    "LICENSE",
+    "CITATION.cff",
+    "Analysis_Modules/NA_Income_Tax/recreate_tax_cyclicality_visualizations.py",
+    "EXECUTIVE_SUMMARY.md",
+    "FISCAL_DATA_SOURCES.md",
+    "LICENSES.md"
+  ],
+  "product_paths": [
+    "webapp/app/routers/pages.py",
+    "webapp/data_pipeline/adapters/worldbank.py",
+    "webapp/data_pipeline/refresh.py",
+    "webapp/data_pipeline/validators.py",
+    "webapp/requirements.txt",
+    "webapp/tests/test_refresh.py"
+  ],
+  "checkout": {
+    "status": "PASS",
+    "before": {
+      "inspected": 450,
+      "metrics": {
+        "badJson": 0,
+        "caseAliases": 0,
+        "conflictEntries": 0,
+        "duplicateJsonKeys": 0,
+        "lfsPointers": 0,
+        "missingAnchors": 0,
+        "missingInputs": 0,
+        "missingLocalLinks": 0,
+        "nonPortablePaths": 0,
+        "syntaxErrors": 0
+      },
+      "tracked": 466
+    },
+    "after": {
+      "inspected": 451,
+      "metrics": {
+        "badJson": 0,
+        "caseAliases": 0,
+        "conflictEntries": 0,
+        "duplicateJsonKeys": 0,
+        "lfsPointers": 0,
+        "missingAnchors": 0,
+        "missingInputs": 0,
+        "missingLocalLinks": 0,
+        "nonPortablePaths": 0,
+        "syntaxErrors": 0
+      },
+      "tracked": 467
+    }
+  },
+  "next": "Reconcile the 17,556-row input with a later vintage, listing changes by stable entity key.",
+  "gate": "Zero duplicate entity-year keys and zero changed bytes after a deliberately failed refresh",
+  "decision": "ADR-001",
+  "work": [
+    {
+      "id": "CIR-001",
+      "domain": "Reproduction",
+      "defect": "Aggregates sharing labels can collide. Refresh failures should preserve a working cache.",
+      "spec": "Record the original behavior with the smallest discriminating input.",
+      "rail": "RAIL-11",
+      "wave": "W2",
+      "gate": "1 expected failure and 1 unaffected control, or document the unavailable prerequisite."
+    },
+    {
+      "id": "CIR-002",
+      "domain": "Contract",
+      "defect": "A green checkout cannot establish domain correctness.",
+      "spec": "Reconcile the 17,556-row input with a later vintage, listing changes by stable entity key.",
+      "rail": "RAIL-11",
+      "wave": "W2",
+      "gate": "Zero duplicate entity-year keys and zero changed bytes after a deliberately failed refresh"
+    },
+    {
+      "id": "CIR-003",
+      "domain": "Negative control",
+      "defect": "A test can ignore the wrong output.",
+      "spec": "Mutate the specific value or condition under test. Check its reason for rejection.",
+      "rail": "RAIL-12",
+      "wave": "W2",
+      "gate": "1 targeted rejection, 0 changed protected files."
+    },
+    {
+      "id": "CIR-004",
+      "domain": "Preservation",
+      "defect": "Source or state drift could mask a regression.",
+      "spec": "Preserve publisher IDs and separate geographic aggregates from countries.",
+      "rail": "RAIL-13",
+      "wave": "W2",
+      "gate": "0 unauthorized changes against pinned inputs."
+    },
+    {
+      "id": "CIR-005",
+      "domain": "Repeatability",
+      "defect": "A cached run may hide a missing dependency.",
+      "spec": "Repeat the entry check in two fresh roots and compare output identity and counts.",
+      "rail": "RAIL-14",
+      "wave": "W3",
+      "gate": "2 equal semantic results, 0 unexplained differences."
+    },
+    {
+      "id": "CIR-006",
+      "domain": "Performance",
+      "defect": "Runtime and working set need a reference.",
+      "spec": "Record cold cost, then five identical warm runs on one host. Log elapsed time, peak RSS, workload and versions.",
+      "rail": "RAIL-15",
+      "wave": "W3",
+      "gate": "5 samples per candidate. Triage median time or memory growth over 10% before accepting."
+    },
+    {
+      "id": "CIR-007",
+      "domain": "Independent review",
+      "defect": "Shared implementation can reproduce the same error twice.",
+      "spec": "Have a second reviewer derive the expected result from source or a scalar oracle.",
+      "rail": "RAIL-16",
+      "wave": "W3",
+      "gate": "2 independent results, 0 unresolved disagreements."
+    },
+    {
+      "id": "CIR-008",
+      "domain": "Recovery",
+      "defect": "A failed rebuild could replace the last accepted result.",
+      "spec": "Interrupt one run on a copy and rerun from the recorded parent.",
+      "rail": "RAIL-17",
+      "wave": "W3",
+      "gate": "1 forced failure, 0 changed accepted outputs, 1 clean recovery."
+    },
+    {
+      "id": "CIR-009",
+      "domain": "Handoff",
+      "defect": "A report can omit a skip, a build or its revision.",
+      "spec": "Record exact SHA, commands, dependency versions, input digests, counts and exceptions.",
+      "rail": "RAIL-18",
+      "wave": "W4",
+      "gate": "100% of claimed checks traceable, 0 unreported skips."
+    }
+  ]
+}

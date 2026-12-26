@@ -69,7 +69,8 @@ def refresh_series(sid: str, adapter_name: str, log: dict) -> tuple[bool, str]:
     try:
         new = adapter.fetch(sid)
     except Exception as e:  # noqa: BLE001
-        return False, f"fetch error: {e}"
+        # HTTP errors can include the request URL and its API key.
+        return False, f"fetch error: {type(e).__name__}"
     ok, reason = validators.validate_fetch(new, old)
     if not ok:
         return False, f"validation failed: {reason} (kept last-good)"

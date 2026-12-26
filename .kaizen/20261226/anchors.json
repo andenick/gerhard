@@ -1,0 +1,9 @@
+[
+  "README.md",
+  "LICENSE",
+  "CITATION.cff",
+  "Analysis_Modules/NA_Income_Tax/recreate_tax_cyclicality_visualizations.py",
+  "EXECUTIVE_SUMMARY.md",
+  "FISCAL_DATA_SOURCES.md",
+  "LICENSES.md"
+]
